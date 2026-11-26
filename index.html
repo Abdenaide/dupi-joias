@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dupi Joias | Joias em prata e opala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+<style>
+:root{--bg:#EDEFF3;--stage:#E0E4EB;--ink:#1A2130;--mut:#566074;--line:#C5CBD6;--o1:#8FE0CC;--o2:#B3A0F0;--o3:#F5B497;--o4:#8CBFF0;--disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:Newsreader,Georgia,serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A26;--stage:#1D2535;--ink:#ECEFF5;--mut:#A3ACBE;--line:#313A50;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141A26;--stage:#1D2535;--ink:#ECEFF5;--mut:#A3ACBE;--line:#313A50;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.ui{font-family:var(--disp)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:600 1.25rem var(--disp);letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:22px;font:500 .95rem var(--disp)}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;font:600 .95rem var(--disp);padding:.85em 1.5em;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 80px}
+h1{font-weight:300;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1;letter-spacing:-.035em;margin:0 0 24px}
+.hero p{max-width:34ch;color:var(--mut);margin:0 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.tilt{--x:35;--y:30;touch-action:pan-y}
+.hero .tilt{width:100%;max-width:440px;margin-left:auto;aspect-ratio:1;border-radius:44px;background:var(--stage);display:grid;place-items:center}
+.hint{font:italic 400 .9rem var(--body);color:var(--mut);margin:12px 0 0 auto;max-width:440px;text-align:center}
+.stone{position:relative;display:block;aspect-ratio:var(--ar,1);border-radius:50%;background:conic-gradient(from 210deg,#f6f8fb,#8b94a3,#eef1f5,#7c8595,#f6f8fb);box-shadow:0 16px 30px -14px rgba(10,16,30,.6)}
+.stone.oval{--ar:.82}
+.stone.drop{--ar:.8;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}
+.gem{position:absolute;inset:8%;border-radius:inherit;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95) 0 3%,transparent 13%),radial-gradient(60% 60% at calc(var(--x)*1%) calc(var(--y)*1%),var(--o1),transparent 72%),radial-gradient(55% 55% at calc(100% - var(--x)*1%) calc(40% + var(--y)*.3%),var(--o2),transparent 72%),radial-gradient(60% 60% at calc(30% + var(--y)*.4%) calc(100% - var(--x)*.6%),var(--o3),transparent 72%),radial-gradient(70% 70% at 70% 30%,var(--o4),transparent 72%),#E6EAF1;box-shadow:inset 0 -10px 20px rgba(30,40,70,.28),inset 0 5px 10px rgba(255,255,255,.65)}
+.catalog{padding:24px 0 88px}
+.catalog h2,.about h2,.contact h2{font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 24px}
+.filters{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.filters button{font:500 1rem var(--disp);background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-bottom:-1px;color:var(--mut);cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:44px 28px}
+.stage{position:relative;aspect-ratio:1;border-radius:28px;background:var(--stage);display:flex;align-items:center;justify-content:center;gap:4%;overflow:hidden}
+.stage__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;font:600 .8rem var(--disp);padding:.25em .8em;border-radius:999px;background:var(--bg);color:var(--ink)}
+.item h3{font-weight:600;font-size:1.15rem;letter-spacing:-.01em;margin:16px 0 4px}
+.item p{margin:0 0 12px;color:var(--mut);font-size:1rem;line-height:1.5}
+.buy{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font:600 1.1rem var(--disp)}
+.price s{font-weight:400;color:var(--mut);margin-right:8px;font-size:.9rem}
+.buy a{font:500 .95rem var(--disp)}
+.about{padding:72px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about p{margin:0 0 16px;max-width:52ch}
+dl{margin:0}dt{font:600 1rem var(--disp);margin-top:20px}dt:first-child{margin-top:0}dd{margin:2px 0 0;color:var(--mut)}
+.contact{padding:72px 0;border-top:1px solid var(--line);text-align:left}
+.contact p{max-width:46ch;color:var(--mut);margin:0 0 28px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:.95rem;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero,.about{grid-template-columns:1fr;gap:32px}.hero{padding:40px 0 56px}.hero .tilt,.hint{margin-inline:auto}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#topo">Dupi Joias</a>
+  <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#opala">Sobre a opala</a><a href="#contato">Atendimento</a></nav>
+</div></header>
+
+<main id="topo" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Opalas que mudam de cor com a luz.</h1>
+      <p>Joias em prata com opala para usar todo dia. Cada pedra tem seu próprio jogo de cores.</p>
+      <div class="row"><a class="btn" href="#catalogo">Ver o catálogo</a><a class="btn g" data-wa="Olá! Quero conhecer as joias da Dupi Joias." href="#">Falar no WhatsApp</a></div>
+    </div>
+    <div>
+      <div class="tilt" aria-hidden="true"><span class="stone oval" style="width:58%"><i class="gem"></i></span></div>
+      <p class="hint">Passe o mouse ou o dedo sobre a pedra.</p>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalogo">
+    <h2>Catálogo</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de peça"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about" id="opala">
+    <div>
+      <h2>Por que a opala muda de cor</h2>
+      <p>A opala é formada por microesferas de sílica que difratam a luz. Por isso o verde, o lilás e o rosado aparecem e somem conforme você move a pedra.</p>
+      <p>Cada pedra tem um padrão próprio, por isso duas peças nunca são exatamente iguais.</p>
+    </div>
+    <dl>
+      <dt>Evite calor e mudanças bruscas de temperatura</dt><dd>A opala guarda água na estrutura e pode rachar se for aquecida de repente.</dd>
+      <dt>Tire a joia antes de produtos de limpeza</dt><dd>Cloro, perfume e cremes opacificam a pedra e escurecem a prata.</dd>
+      <dt>Limpe com flanela macia</dt><dd>Para a prata, uma flanela seca basta. Para a pedra, pano levemente úmido.</dd>
+    </dl>
+  </section>
+
+  <section class="contact" id="contato">
+    <h2>Escolheu uma peça? Fale com a gente.</h2>
+    <p>Tiramos dúvidas sobre tamanho de aro, prazo e formas de pagamento direto pelo WhatsApp.</p>
+    <a class="btn" data-wa="Olá! Tenho uma dúvida sobre as joias da Dupi Joias." href="#">Chamar no WhatsApp</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Dupi Joias</span><a href="https://www.instagram.com/dupijoias" target="_blank" rel="noopener">@dupijoias no Instagram</a></div></footer>
+
+<script>
+const WA="5586995307095"; // WhatsApp Dupi Joias (bio do Instagram)
+const CATS=[["todas","Todas"],["aneis","Anéis"],["colares","Colares"],["brincos","Brincos"],["pulseiras","Pulseiras"],["conjuntos","Conjuntos"]];
+const P=[
+["Anel Solitário Aurora","aneis",489,0,"Mais vendido","Opala oval de 8 × 6 mm em quatro garras, aro de prata.",[["oval",46]],"https://images.pexels.com/photos/21906831/pexels-photo-21906831.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Colar Gota de Luz","colares",559,0,"Novo","Pingente em gota de 10 mm, corrente de 45 cm.",[["drop",40]],"https://images.pexels.com/photos/12241930/pexels-photo-12241930.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Brincos Constelação","brincos",429,0,"","Duas opalas redondas de 4 mm, com trava de segurança.",[["round",20],["round",20]],"https://images.pexels.com/photos/13595294/pexels-photo-13595294.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Anel Aliança Duo","aneis",619,0,"Últimas peças","Duas opalas de 5 mm lado a lado em aro largo.",[["round",30],["round",30]],"https://images.pexels.com/photos/16266426/pexels-photo-16266426.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Colar Fio de Prata","colares",379,0,"","Fio de 42 cm com opala redonda de 4 mm, engaste fechado.",[["round",24]],"https://images.pexels.com/photos/10973370/pexels-photo-10973370.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Brincos Argola Nívea","brincos",349,0,"","Argolas de 25 mm com opala de 5 mm, fecho de pressão.",[["round",28],["round",28]],"https://images.pexels.com/photos/5599043/pexels-photo-5599043.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Pulseira Elo de Luz","pulseiras",459,0,"","Elos de prata com opala de 6 mm no centro, 17 cm + 2 cm de ajuste.",[["round",32]],"https://images.pexels.com/photos/20002456/pexels-photo-20002456.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Conjunto Nívea","conjuntos",899,988,"Conjunto","Colar e brincos combinando, em estojo de presente.",[["drop",30],["round",14],["round",14]],"https://images.pexels.com/photos/39124688/pexels-photo-39124688.jpeg?auto=compress&cs=tinysrgb&w=600"],
+["Anel Falange Luna","aneis",289,0,"","Aro fino de 1,5 mm com opala de 3 mm.",[["round",18]],"https://images.pexels.com/photos/8145859/pexels-photo-8145859.jpeg?auto=compress&cs=tinysrgb&w=600"]
+];
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:0});
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const stone=([s,w])=>`<span class="stone ${s}" style="width:${w}%"><i class="gem"></i></span>`;
+const grid=document.getElementById("grid"),fl=document.getElementById("filters");
+function show(cat){
+  fl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+  grid.innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat==="todas"||p[1]===cat).map(([p,i])=>`
+  <article class="item">
+    <div class="stage tilt" style="--x:${25+(i*17)%40};--y:${20+(i*23)%40}">${p[4]?`<span class="badge">${p[4]}</span>`:""}${p[7]?`<img class="stage__photo" src="${p[7]}" alt="${p[0]}" loading="lazy" decoding="async">`:p[6].map(stone).join("")}</div>
+    <h3>${p[0]}</h3><p>${p[5]}</p>
+    <div class="buy"><span class="price">${p[3]?`<s>${brl(p[3])}</s>`:""}${brl(p[2])}</span>
+    <a href="${wa(`Olá! Tenho interesse na peça ${p[0]} (${brl(p[2])}).`)}" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+  </article>`).join("");
+}
+fl.innerHTML=CATS.map(([c,l])=>`<button type="button" data-c="${c}">${l}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.c)});
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+document.addEventListener("pointermove",e=>{
+  const t=e.target.closest(".tilt");if(!t)return;
+  const r=t.getBoundingClientRect();
+  t.style.setProperty("--x",Math.round((e.clientX-r.left)/r.width*100));
+  t.style.setProperty("--y",Math.round((e.clientY-r.top)/r.height*100));
+});
+show("todas");
+</script>
+</body>
+</html>
